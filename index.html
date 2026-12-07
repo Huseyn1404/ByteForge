@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="BYTEFORGE — компьютерная помощь, настройка Windows, программирование и создание сайтов в Азербайджане.">
+<title>BYTEFORGE — Technology & PC Solutions</title>
+
+<style>
+:root {
+--bg:#080b14;
+--panel:#101625;
+--panel2:#131d30;
+--text:#f3f6ff;
+--muted:#9aa8c2;
+--blue:#55a7ff;
+--violet:#9270ff;
+--line:rgba(160,190,255,.14);
+--green:#64e6b1;
+}
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+margin:0;
+background:
+radial-gradient(ellipse at 80% 0%,rgba(75,105,255,.16),transparent 38%),
+radial-gradient(ellipse at 5% 35%,rgba(0,191,255,.08),transparent 30%),
+var(--bg);
+color:var(--text);
+font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+line-height:1.6;
+}
+
+a { color:inherit;text-decoration:none; }
+.wrap { width:min(1120px,calc(100% - 40px));margin:auto; }
+
+header {
+position:sticky;
+top:0;
+z-index:10;
+background:rgba(8,11,20,.78);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line);
+}
+
+.nav {
+height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo { font-weight:900;letter-spacing:1.8px;font-size:21px; }
+.logo span { color:var(--blue); }
+
+.navlinks {
+display:flex;
+align-items:center;
+gap:26px;
+color:var(--muted);
+font-size:14px;
+}
+
+.navlinks a:hover { color:white; }
+
+.navright { display:flex;align-items:center;gap:10px; }
+
+.lang {
+border:1px solid var(--line);
+background:var(--panel);
+color:white;
+border-radius:10px;
+padding:9px 11px;
+cursor:pointer;
+}
+
+.menu { display:none; }
+
+.hero {
+padding:96px 0 78px;
+display:grid;
+grid-template-columns:1.12fr .88fr;
+gap:55px;
+align-items:center;
+min-height:590px;
+}
+
+.eyebrow {
+display:inline-flex;
+align-items:center;
+gap:9px;
+padding:7px 12px;
+border:1px solid rgba(85,167,255,.28);
+border-radius:30px;
+color:#b9d9ff;
+background:rgba(85,167,255,.07);
+font-size:12px;
+letter-spacing:1.4px;
+text-transform:uppercase;
+}
+
+.dot {
+width:7px;height:7px;
+background:var(--green);
+border-radius:50%;
+box-shadow:0 0 14px var(--green);
+}
+
+h1 {
+font-size:clamp(44px,6vw,76px);
+line-height:1.02;
+letter-spacing:-3px;
+margin:24px 0 20px;
+}
+
+.gradient {
+background:linear-gradient(100deg,#fff 10%,#83bdff 52%,#a18aff 95%);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.lead { color:var(--muted);font-size:17px;max-width:570px; }
+
+.actions { display:flex;gap:13px;flex-wrap:wrap;margin-top:30px; }
+
+.btn {
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+padding:13px 19px;
+border-radius:12px;
+font-weight:700;
+font-size:14px;
+border:1px solid var(--line);
+transition:.2s;
+cursor:pointer;
+}
+
+.btn.primary {
+background:linear-gradient(110deg,#398fff,#8265ff);
+border:0;
+box-shadow:0 10px 35px rgba(69,119,255,.24);
+}
+
+.btn:hover { transform:translateY(-2px);filter:brightness(1.12); }
+.btn.secondary { background:rgba(255,255,255,.035); }
+
+.visual {
+position:relative;
+min-height:370px;
+display:grid;
+place-items:center;
+}
+
+.orb {
+position:absolute;
+width:310px;
+height:310px;
+border-radius:50%;
+background:linear-gradient(135deg,rgba(42,140,255,.25),rgba(143,94,255,.16));
+filter:blur(2px);
+box-shadow:0 0 100px rgba(67,125,255,.16);
+}
+
+.terminal {
+position:relative;
+width:min(100%,430px);
+background:linear-gradient(145deg,rgba(20,30,50,.96),rgba(10,15,27,.96));
+border:1px solid rgba(132,174,255,.24);
+border-radius:18px;
+box-shadow:0 30px 90px rgba(0,0,0,.42),0 0 50px rgba(75,130,255,.12);
+overflow:hidden;
+transform:rotate(2deg);
+}
+
+.termbar {
+height:42px;
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+gap:7px;
+padding:0 15px;
+color:#8293b1;
+font-size:11px;
+}
+
+.ball { width:8px;height:8px;border-radius:50%;background:#ff6b83; }
+.ball:nth-child(2) { background:#ffc66b; }
+.ball:nth-child(3) { background:#60d9a5; }
+
+.termcontent {
+padding:24px 25px 30px;
+font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+font-size:13px;
+}
+
+.code-line { margin:11px 0;color:#aebbd3; }
+.prompt { color:#6edeb4; }
+.blue { color:#73b7ff; }
+.purple { color:#b69aff; }
+
+.term-status {
+margin-top:25px;
+padding:12px 14px;
+border:1px solid rgba(100,230,177,.2);
+border-radius:10px;
+background:rgba(100,230,177,.055);
+color:#8ceac5;
+font-family:inherit;
+font-size:11px;
+}
+
+section { padding:76px 0; }
+.section-head { max-width:650px;margin-bottom:34px; }
+.kicker { color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase; }
+
+.section-head h2 {
+font-size:clamp(30px,4vw,44px);
+letter-spacing:-1.5px;
+line-height:1.12;
+margin:12px 0;
+}
+
+.section-head p { color:var(--muted);margin:0; }
+
+.grid { display:grid;grid-template-columns:repeat(3,1fr);gap:16px; }
+
+.card {
+padding:25px;
+background:linear-gradient(145deg,rgba(19,29,48,.92),rgba(13,19,32,.9));
+border:1px solid var(--line);
+border-radius:17px;
+transition:.22s;
+}
+
+.card:hover {
+transform:translateY(-5px);
+border-color:rgba(85,167,255,.42);
+box-shadow:0 16px 40px rgba(0,0,0,.18);
+}
+
+.ico {
+width:43px;height:43px;
+display:grid;
+place-items:center;
+border-radius:12px;
+background:linear-gradient(135deg,rgba(85,167,255,.18),rgba(146,112,255,.18));
+font-size:21px;
+}
+
+.card h3 { margin:17px 0 7px;font-size:18px; }
+.card p { margin:0;color:var(--muted);font-size:14px; }
+.price { margin-top:18px;color:#b8d8ff;font-weight:800;font-size:14px; }
+
+.about {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.aboutbox {
+padding:30px;
+border:1px solid var(--line);
+border-radius:20px;
+background:linear-gradient(145deg,rgba(17,27,46,.9),rgba(10,15,26,.9));
+}
+
+.feature {
+display:flex;
+gap:13px;
+margin:18px 0;
+color:var(--muted);
+font-size:14px;
+}
+
+.check { color:var(--green);font-weight:900; }
+
+.steps { display:grid;grid-template-columns:repeat(3,1fr);gap:15px; }
+
+.step {
+padding:23px;
+border-top:1px solid rgba(85,167,255,.5);
+background:rgba(255,255,255,.025);
+border-radius:0 0 14px 14px;
+}
+
+.num { font-size:12px;color:var(--blue);letter-spacing:2px;font-weight:900; }
+.step h3 { margin:9px 0 5px; }
+.step p { margin:0;color:var(--muted);font-size:14px; }
+
+.contact {
+padding:36px;
+border:1px solid rgba(95,150,255,.24);
+border-radius:22px;
+background:radial-gradient(ellipse at 100% 0%,rgba(101,91,255,.16),transparent 48%),linear-gradient(135deg,#111b2d,#0c1220);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:25px;
+}
+
+.contact h2 { font-size:clamp(27px,4vw,40px);line-height:1.1;margin:9px 0; }
+.contact p { color:var(--muted);margin:0; }
+.contact-actions { display:flex;gap:10px;flex-wrap:wrap; }
+
+footer {
+padding:30px 0 40px;
+color:#71809a;
+font-size:12px;
+border-top:1px solid var(--line);
+margin-top:70px;
+}
+
+.foot { display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap; }
+.notice { font-size:12px;color:#71809a;margin-top:13px; }
+
+@media(max-width:800px) {
+.navlinks { display:none; }
+.menu { display:inline-flex; }
+.hero { grid-template-columns:1fr;padding:70px 0 45px;gap:20px; }
+.visual { min-height:320px; }
+.grid { grid-template-columns:repeat(2,1fr); }
+.about { grid-template-columns:1fr; }
+.steps { grid-template-columns:1fr; }
+.contact { align-items:flex-start;flex-direction:column; }
+}
+
+@media(max-width:520px) {
+.wrap { width:min(100% - 28px,1120px); }
+.nav { height:66px; }
+.hero { padding-top:55px; }
+h1 { letter-spacing:-2px; }
+.grid { grid-template-columns:1fr; }
+.card { padding:21px; }
+.contact { padding:25px; }
+.visual { min-height:280px; }
+.orb { width:230px;height:230px; }
+.termcontent { padding:19px;font-size:11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap nav">
+<a class="logo" href="#">BYTE<span>FORGE</span></a>
+
+<nav class="navlinks">
+<a href="#services" data-i="navServices">Услуги</a>
+<a href="#about" data-i="navAbout">О нас</a>
+<a href="#process" data-i="navProcess">Как работаем</a>
+<a href="#contact" data-i="navContact">Контакты</a>
+</nav>
+
+<div class="navright">
+<button class="lang" id="langBtn" aria-label="Change language">AZ</button>
+<a class="btn primary" href="#contact" data-i="navCta">Связаться</a>
+</div>
+</div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+<div>
+<div class="eyebrow">
+<span class="dot"></span>
+<span data-i="eyebrow">ТЕХНОЛОГИИ БЕЗ ЛИШНИХ СЛОЖНОСТЕЙ</span>
+</div>
+
+<h1>
+<span data-i="heroLine1">Твой компьютер.</span><br>
+<span class="gradient" data-i="heroLine2">Наше решение.</span>
+</h1>
+
+<p class="lead" data-i="heroText">
+Помогаем с Windows, программами и цифровыми задачами. Создаём простые сайты и полезные инструменты — понятно, аккуратно и по делу.
+</p>
+
+<div class="actions">
+<a class="btn primary" href="#services" data-i="heroCta">Посмотреть услуги ↗</a>
+<a class="btn secondary" href="#contact" data-i="heroSecondary">Обсудить задачу</a>
+</div>
+</div>
+
+<div class="visual">
+<div class="orb"></div>
+<div class="terminal">
+<div class="termbar">
+<i class="ball"></i><i class="ball"></i><i class="ball"></i>
+<span style="margin-left:8px">byteforge — workspace</span>
+</div>
+
+<div class="termcontent">
+<div class="code-line"><span class="purple">const</span> <span class="blue">solution</span> = {</div>
+<div class="code-line">&nbsp;&nbsp;yourProblem: <span style="color:#d8a7ff">"computer issue"</span>,</div>
+<div class="code-line">&nbsp;&nbsp;ourFocus: <span style="color:#d8a7ff">"smart fix"</span>,</div>
+<div class="code-line">&nbsp;&nbsp;result: <span class="prompt">"back to work"</span></div>
+<div class="code-line">};</div>
+<div class="term-status">● <span data-i="termStatus">СИСТЕМА ГОТОВА К РАБОТЕ</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<section id="services">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker" data-i="servicesKicker">ЧЕМ МОЖЕМ ПОМОЧЬ</div>
+<h2 data-i="servicesTitle">Практичные решения<br>для твоих технологий</h2>
+<p data-i="servicesText">Начинаем с понятных задач и заранее обсуждаем стоимость до начала работы.</p>
+</div>
+
+<div class="grid">
+
+<article class="card">
+<div class="ico">⚙️</div>
+<h3 data-i="s1">Настройка Windows</h3>
+<p data-i="s1d">Базовая настройка Windows 10/11, драйверов и системных параметров.</p>
+<div class="price" data-i="p1">от 5 AZN</div>
+</article>
+
+<article class="card">
+<div class="ico">🧹</div>
+<h3 data-i="s2">Порядок на ПК</h3>
+<p data-i="s2d">Помощь с освобождением места, автозагрузкой и удалением ненужных файлов.</p>
+<div class="price" data-i="p2">от 5 AZN</div>
+</article>
+
+<article class="card">
+<div class="ico">🧩</div>
+<h3 data-i="s3">Программы и ошибки</h3>
+<p data-i="s3d">Установка и настройка программ, диагностика обычных программных проблем.</p>
+<div class="price" data-i="p3">от 5 AZN</div>
+</article>
+
+<article class="card">
+<div class="ico">🌐</div>
+<h3 data-i="s4">Сайты-визитки</h3>
+<p data-i="s4d">Простые адаптивные сайты для небольших проектов и услуг.</p>
+<div class="price" data-i="p4">от 20 AZN</div>
+</article>
+
+<article class="card">
+<div class="ico">⌨️</div>
+<h3 data-i="s5">Небольшие скрипты</h3>
+<p data-i="s5d">Простая автоматизация повторяющихся задач и небольшие программы.</p>
+<div class="price" data-i="p5">от 10 AZN</div>
+</article>
+
+<article class="card">
+<div class="ico">📄</div>
+<h3 data-i="s6">Цифровая помощь</h3>
+<p data-i="s6d">Презентации, оформление документов и другие небольшие компьютерные задачи.</p>
+<div class="price" data-i="p6">от 5 AZN</div>
+</article>
+
+</div>
+
+<p class="notice" data-i="priceNote">
+Цены ориентировочные. Итоговая стоимость зависит от задачи и согласуется заранее.
+</p>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap about">
+
+<div>
+<div class="kicker" data-i="aboutKicker">ПОЧЕМУ BYTEFORGE</div>
+<div class="section-head">
+<h2 data-i="aboutTitle">Технологии должны помогать, а не мешать.</h2>
+<p data-i="aboutText">
+Мы делаем ставку на понятное общение, аккуратную работу и честные договорённости. Перед началом объясняем, что именно будем делать.
+</p>
+</div>
+</div>
+
+<div class="aboutbox">
+<div class="feature"><span class="check">✓</span><span data-i="f1">Сначала согласуем задачу и цену</span></div>
+<div class="feature"><span class="check">✓</span><span data-i="f2">Не устанавливаем сомнительное ПО</span></div>
+<div class="feature"><span class="check">✓</span><span data-i="f3">Уважаем приватность и данные клиента</span></div>
+<div class="feature"><span class="check">✓</span><span data-i="f4">Объясняем результат простыми словами</span></div>
+</div>
+
+</div>
+</section>
+
+<section id="process">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker" data-i="processKicker">ПРОСТОЙ ПРОЦЕСС</div>
+<h2 data-i="processTitle">От вопроса до результата</h2>
+</div>
+
+<div class="steps">
+<div class="step">
+<div class="num">01 / ЗАПРОС</div>
+<h3 data-i="step1">Расскажи, что случилось</h3>
+<p data-i="step1d">Опиши задачу и, если удобно, приложи скриншот.</p>
+</div>
+
+<div class="step">
+<div class="num">02 / ПЛАН</div>
+<h3 data-i="step2">Согласуем решение</h3>
+<p data-i="step2d">Объясним возможные действия, сроки и стоимость.</p>
+</div>
+
+<div class="step">
+<div class="num">03 / ГОТОВО</div>
+<h3 data-i="step3">Проверим результат</h3>
+<p data-i="step3d">Покажем, что сделано, и ответим на вопросы.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<div class="contact">
+
+<div>
+<div class="kicker" data-i="contactKicker">ЕСТЬ ЗАДАЧА?</div>
+<h2 data-i="contactTitle">Давай разберёмся вместе.</h2>
+<p data-i="contactText">Напиши, что нужно сделать. Обсудим задачу и подходящий вариант.</p>
+</div>
+
+<div class="contact-actions">
+<a class="btn primary" id="waLink" href="https://wa.me/994503473000" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+<a class="btn secondary" id="tgLink" href="https://t.me/kha0sdread" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+</div>
+
+</div>
+
+<p class="notice" data-i="contactNote">Контакты нужно добавить в настройках сайта перед публикацией.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap foot">
+<div>
+<a class="logo" href="#">BYTE<span>FORGE</span></a>
+<div>Technology & PC Solutions</div>
+</div>
+
+<div>© <span id="year"></span> BYTEFORGE. <span data-i="rights">Все права защищены.</span></div>
+</div>
+</footer>
+
+<script>
+const CONTACT = {
+whatsapp: "994503473000",
+telegram: "kha0sdread"
+};
+
+/* Языки сайта */
+
+const dict = {
+ru: {
+navServices:"Услуги",
+navAbout:"О нас",
+navProcess:"Как работаем",
+navContact:"Контакты",
+navCta:"Связаться",
+eyebrow:"ТЕХНОЛОГИИ БЕЗ ЛИШНИХ СЛОЖНОСТЕЙ",
+heroLine1:"Твой компьютер.",
+heroLine2:"Наше решение.",
+heroText:"Помогаем с Windows, программами и цифровыми задачами. Создаём простые сайты и полезные инструменты — понятно, аккуратно и по делу.",
+heroCta:"Посмотреть услуги ↗",
+heroSecondary:"Обсудить задачу",
+termStatus:"СИСТЕМА ГОТОВА К РАБОТЕ",
+servicesKicker:"ЧЕМ МОЖЕМ ПОМОЧЬ",
+servicesTitle:"Практичные решения<br>для твоих технологий",
+servicesText:"Начинаем с понятных задач и заранее обсуждаем стоимость до начала работы.",
+s1:"Настройка Windows",
+s1d:"Базовая настройка Windows 10/11, драйверов и системных параметров.",
+s2:"Порядок на ПК",
+s2d:"Помощь с освобождением места, автозагрузкой и удалением ненужных файлов.",
+s3:"Программы и ошибки",
+s3d:"Установка и настройка программ, диагностика обычных программных проблем.",
+s4:"Сайты-визитки",
+s4d:"Простые адаптивные сайты для небольших проектов и услуг.",
+s5:"Небольшие скрипты",
+s5d:"Простая автоматизация повторяющихся задач и небольшие программы.",
+s6:"Цифровая помощь",
+s6d:"Презентации, оформление документов и другие небольшие компьютерные задачи.",
+p1:"от 5 AZN",
+p2:"от 5 AZN",
+p3:"от 5 AZN",
+p4:"от 20 AZN",
+p5:"от 10 AZN",
+p6:"от 5 AZN",
+priceNote:"Цены ориентировочные. Итоговая стоимость зависит от задачи и согласуется заранее.",
+aboutKicker:"ПОЧЕМУ BYTEFORGE",
+aboutTitle:"Технологии должны помогать, а не мешать.",
+aboutText:"Мы делаем ставку на понятное общение, аккуратную работу и честные договорённости. Перед началом объясняем, что именно будем делать.",
+f1:"Сначала согласуем задачу и цену",
+f2:"Не устанавливаем сомнительное ПО",
+f3:"Уважаем приватность и данные клиента",
+f4:"Объясняем результат простыми словами",
+processKicker:"ПРОСТОЙ ПРОЦЕСС",
+processTitle:"От вопроса до результата",
+step1:"Расскажи, что случилось",
+step1d:"Опиши задачу и, если удобно, приложи скриншот.",
+step2:"Согласуем решение",
+step2d:"Объясним возможные действия, сроки и стоимость.",
+step3:"Проверим результат",
+step3d:"Покажем, что сделано, и ответим на вопросы.",
+contactKicker:"ЕСТЬ ЗАДАЧА?",
+contactTitle:"Давай разберёмся вместе.",
+contactText:"Напиши, что нужно сделать. Обсудим задачу и подходящий вариант.",
+contactNote:"Контакты нужно добавить в настройках сайта перед публикацией.",
+rights:"Все права защищены."
+},
+
+az: {
+navServices:"Xidmətlər",
+navAbout:"Haqqımızda",
+navProcess:"İş prosesi",
+navContact:"Əlaqə",
+navCta:"Əlaqə saxla",
+eyebrow:"TEXNOLOGİYA SADƏ VƏ ANLAŞILAN ŞƏKİLDƏ",
+heroLine1:"Sənin kompüterin.",
+heroLine2:"Bizim həllimiz.",
+heroText:"Windows, proqramlar və rəqəmsal tapşırıqlarda kömək edirik. Sadə saytlar və faydalı alətlər hazırlayırıq — aydın, səliqəli və məqsədyönlü.",
+heroCta:"Xidmətlərə bax ↗",
+heroSecondary:"Tapşırığı müzakirə et",
+termStatus:"SİSTEM İŞƏ HAZIRDIR",
+servicesKicker:"NECƏ KÖMƏK EDƏ BİLƏRİK",
+servicesTitle:"Texnologiyalarınız üçün<br>praktik həllər",
+servicesText:"Əvvəlcə tapşırığı dəqiqləşdirir, işə başlamazdan əvvəl qiyməti razılaşdırırıq.",
+s1:"Windows sazlanması",
+s1d:"Windows 10/11, drayverlər və sistem parametrlərinin ilkin sazlanması.",
+s2:"Kompüterin təmizlənməsi",
+s2d:"Diskdə yerin boşaldılması, avtomatik başlatma və lazımsız faylların silinməsi.",
+s3:"Proqramlar və xətalar",
+s3d:"Proqramların quraşdırılması, sazlanması və adi proqram problemlərinin yoxlanması.",
+s4:"Vizitka saytları",
+s4d:"Kiçik layihələr və xidmətlər üçün sadə, mobil uyğun saytlar.",
+s5:"Kiçik skriptlər",
+s5d:"Təkrarlanan işlərin sadə avtomatlaşdırılması və kiçik proqramlar.",
+s6:"Rəqəmsal kömək",
+s6d:"Təqdimatlar, sənədlərin tərtibatı və digər kompüter tapşırıqları.",
+p1:"5 AZN-dən",
+p2:"5 AZN-dən",
+p3:"5 AZN-dən",
+p4:"20 AZN-dən",
+p5:"10 AZN-dən",
+p6:"5 AZN-dən",
+priceNote:"Qiymətlər təxminidir. Son qiymət tapşırıqdan asılıdır və əvvəlcədən razılaşdırılır.",
+aboutKicker:"NİYƏ BYTEFORGE",
+aboutTitle:"Texnologiya maneə deyil, köməkçi olmalıdır.",
+aboutText:"Aydın ünsiyyətə, səliqəli işə və dürüst razılaşmaya önəm veririk. İşə başlamazdan əvvəl nə edəcəyimizi izah edirik.",
+f1:"Tapşırığı və qiyməti əvvəlcədən razılaşdırırıq",
+f2:"Şübhəli proqramlar quraşdırmırıq",
+f3:"Müştərinin məxfiliyinə və məlumatlarına hörmət edirik",
+f4:"Nəticəni sadə dildə izah edirik",
+processKicker:"SADƏ İŞ PROSESİ",
+processTitle:"Müraciətdən nəticəyə",
+step1:"Problemi izah et",
+step1d:"Tapşırığı yaz və mümkündürsə ekran görüntüsü əlavə et.",
+step2:"Həlli razılaşdıraq",
+step2d:"Mümkün addımları, müddəti və qiyməti izah edək.",
+step3:"Nəticəni yoxlayaq",
+step3d:"Görülən işi göstərək və suallarını cavablandıraq.",
+contactKicker:"TAPŞIRIĞIN VAR?",
+contactTitle:"Gəlin birlikdə həll edək.",
+contactText:"Nə etmək istədiyini yaz. Tapşırığı və uyğun variantı müzakirə edək.",
+contactNote:"Saytı yayımlamazdan əvvəl əlaqə məlumatlarını əlavə et.",
+rights:"Bütün hüquqlar qorunur."
+}
+};
+
+/* Переключение языка */
+
+let lang = "ru";
+
+function setLang(next) {
+lang = next;
+document.documentElement.lang = next;
+
+document.getElementById("langBtn").textContent =
+next === "ru" ? "AZ" : "RU";
+
+document.querySelectorAll("[data-i]").forEach(el => {
+const value = dict[next][el.dataset.i];
+
+if (value !== undefined) {
+el.innerHTML = value;
+}
+});
+}
+
+document.getElementById("langBtn").addEventListener("click", () => {
+setLang(lang === "ru" ? "az" : "ru");
+});
+
+/* Год в подвале */
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+/* КОНТАКТЫ — ИСПРАВЛЕННЫЙ БЛОК */
+
+const wa = document.getElementById("waLink");
+const tg = document.getElementById("tgLink");
+
+wa.href = "https://wa.me/" + CONTACT.whatsapp;
+wa.target = "_blank";
+wa.rel = "noopener noreferrer";
+
+tg.href = "https://t.me/" + CONTACT.telegram;
+tg.target = "_blank";
+tg.rel = "noopener noreferrer";
+</script>
+
+</body>
+</html>
